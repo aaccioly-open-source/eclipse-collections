@@ -19,6 +19,7 @@
   * `MutableList`
   * `ParallelIterable`
   * `PrimitiveIterable`
+  * Generated primitive iterable interfaces (e.g. `BooleanIterable`)
 
 ## API Changes
 * Added category annotations package
@@ -32,6 +33,8 @@
   * `ParallelIterable`
   * `PrimitiveIterable`
   * `RichIterable`
+  * Generated primitive iterable interfaces (e.g. `BooleanIterable`)
+
 
 ## Tests
 * Upgrade to JUnit 6

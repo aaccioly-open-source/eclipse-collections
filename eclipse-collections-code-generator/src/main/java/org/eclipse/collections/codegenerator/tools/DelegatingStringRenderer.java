@@ -16,26 +16,30 @@ import org.stringtemplate.v4.AttributeRenderer;
 import org.stringtemplate.v4.NumberRenderer;
 import org.stringtemplate.v4.StringRenderer;
 
-public class IntegerOrStringRenderer implements AttributeRenderer<Object>
+/**
+ * Selects a renderer for category links, integer literals and ordinary strings.
+ */
+public final class DelegatingStringRenderer implements AttributeRenderer<String>
 {
+    private final AttributeRenderer<String> categoryLinkRenderer = new CategoryLinkRenderer();
     private final AttributeRenderer<Object> numberRenderer = new NumberRenderer();
     private final AttributeRenderer<Object> stringRenderer = new StringRenderer();
 
     @Override
-    public String toString(Object object, String formatString, Locale locale)
+    public String toString(String value, String formatString, Locale locale)
     {
-        if (!(object instanceof String))
+        if ("categoryLinks".equals(formatString))
         {
-            throw new RuntimeException("Only works on Strings");
+            return this.categoryLinkRenderer.toString(value, formatString, locale);
         }
         try
         {
-            Integer integer = Integer.valueOf((String) object);
+            Integer integer = Integer.valueOf(value);
             return this.numberRenderer.toString(integer, formatString, locale);
         }
         catch (NumberFormatException ignored)
         {
-            return this.stringRenderer.toString(object, formatString, locale);
+            return this.stringRenderer.toString(value, formatString, locale);
         }
     }
 }
